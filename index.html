@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>John Andersson – Junior systemutvecklare</title>
+  <meta name="description" content="Portfolio för John Andersson, junior systemutvecklare i Göteborg som arbetar med C#, .NET Core, JavaScript och Vue.js.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c78df0'/%3E%3Ctext x='32' y='43' font-size='30' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%232b2630'%3EJA%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #2b2630;
+      --panel: #3a3541;
+      --panel-2: #484250;
+      --line: #5a5362;
+      --text: #f1edf5;
+      --muted: #b9b1c4;
+      --accent: #c78df0;
+      --accent-ink: #26202c;
+      --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+      --body: "Figtree", "Segoe UI", system-ui, sans-serif;
+      color-scheme: dark;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 1.5rem; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--body);
+      font-size: 1.0625rem;
+      line-height: 1.65;
+    }
+    a { color: var(--accent); }
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+    h1, h2, h3 { font-family: var(--display); line-height: 1.15; margin: 0; }
+    p { margin: 0 0 1rem; max-width: 66ch; }
+
+    /* Layout */
+    .shell {
+      display: grid;
+      grid-template-columns: 330px minmax(0, 1fr);
+      gap: 1.5rem;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 1.5rem;
+    }
+    .side {
+      position: sticky;
+      top: 1.5rem;
+      align-self: start;
+      background: var(--panel);
+      border-radius: 18px;
+      padding: 2rem 1.5rem 1.5rem;
+      text-align: center;
+    }
+    .avatar {
+      width: 168px; height: 168px;
+      margin: 0 auto 1.25rem;
+      border-radius: 50%;
+      background: var(--panel-2);
+      border: 4px solid var(--accent);
+      overflow: hidden;
+      display: grid; place-items: center;
+      font-family: var(--display); font-size: 3rem; font-weight: 800; color: var(--accent);
+    }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .side h1 { font-size: 1.9rem; font-weight: 800; }
+    .role { color: var(--muted); margin: .35rem 0 1.25rem; }
+    .lang { display: inline-flex; gap: .35rem; margin-bottom: 1.25rem; }
+    .lang button {
+      font: inherit; font-size: .9rem; font-weight: 600;
+      padding: .25rem .8rem;
+      border: 1px solid var(--line);
+      background: transparent; color: var(--text);
+      border-radius: 999px; cursor: pointer;
+    }
+    .lang button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+    .nav { display: grid; gap: .15rem; text-align: left; margin-bottom: 1.25rem; }
+    .nav a {
+      text-decoration: none; color: var(--text);
+      padding: .5rem .8rem; border-radius: 10px; font-weight: 500;
+    }
+    .nav a:hover { background: var(--panel-2); color: var(--accent); }
+    .facts { list-style: none; margin: 0; padding: 1rem 0 0; border-top: 1px solid var(--line); text-align: left; font-size: .95rem; display: grid; gap: .35rem; }
+    .facts span { color: var(--muted); }
+    .facts a { word-break: break-word; }
+
+    main { display: grid; gap: 1.5rem; min-width: 0; }
+    section { background: var(--panel); border-radius: 18px; padding: 2rem 2.25rem; }
+    section > h2 { font-size: 1.6rem; font-weight: 700; margin-bottom: 1.25rem; color: var(--accent); }
+
+    /* Hero: the one memorable moment */
+    .hero { background: var(--panel-2); padding: 2.75rem 2.25rem 2.5rem; }
+    .hero h2 {
+      font-size: clamp(2.2rem, 5.2vw, 3.9rem);
+      font-weight: 800;
+      letter-spacing: -.02em;
+      color: var(--text);
+      margin-bottom: 1.25rem;
+    }
+    .hero .lede { font-size: 1.2rem; color: var(--text); }
+    .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+    .btn {
+      display: inline-block; text-decoration: none; font-weight: 600;
+      padding: .7rem 1.25rem; border-radius: 12px;
+      background: var(--accent); color: var(--accent-ink);
+    }
+    .btn:hover { filter: brightness(1.08); }
+    .btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
+    .btn.ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* About */
+    .traits { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+    .trait { border-left: 3px solid var(--accent); padding-left: 1rem; }
+    .trait h3 { font-size: 1.05rem; margin-bottom: .25rem; }
+    .trait p { margin: 0; color: var(--muted); font-size: .98rem; }
+
+    /* Skills */
+    .stack { display: grid; gap: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+    .layer { display: grid; grid-template-columns: 170px 1fr; gap: 1rem; padding: 1rem 1.25rem; align-items: start; }
+    .layer + .layer { border-top: 1px solid var(--line); }
+    .layer h3 { font-size: 1.05rem; padding-top: .3rem; }
+    .layer:nth-child(odd) { background: rgba(255,255,255,.03); }
+    .chips { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; margin: 0; padding: 0; }
+    .chips li {
+      background: var(--bg); border: 1px solid var(--line);
+      padding: .3rem .8rem; border-radius: 999px; font-size: .95rem;
+    }
+    .chips li.lead { border-color: var(--accent); }
+    .note { color: var(--muted); font-size: .95rem; margin: 1rem 0 0; }
+
+    /* Timelines */
+    .timeline { list-style: none; margin: 0; padding: 0; position: relative; display: grid; gap: 1.75rem; }
+    .timeline::before { content: ""; position: absolute; left: 6px; top: .5rem; bottom: .5rem; width: 2px; background: var(--line); }
+    .timeline li { position: relative; padding-left: 2.25rem; }
+    .timeline li::before {
+      content: ""; position: absolute; left: 0; top: .5rem;
+      width: 14px; height: 14px; border-radius: 50%;
+      background: var(--accent); border: 3px solid var(--panel);
+      box-sizing: content-box; margin-left: -3px;
+    }
+    .when { color: var(--muted); font-size: .92rem; margin-bottom: .15rem; }
+    .timeline h3 { font-size: 1.2rem; }
+    .org { color: var(--accent); margin-bottom: .5rem; font-weight: 500; }
+    .timeline ul { margin: .5rem 0 0; padding-left: 1.1rem; color: var(--text); }
+    .timeline ul li { padding: 0; margin-bottom: .3rem; }
+    .timeline ul li::before { display: none; }
+
+    footer { text-align: center; color: var(--muted); font-size: .9rem; padding: .5rem 0 2rem; }
+
+    @media (max-width: 920px) {
+      .shell { grid-template-columns: 1fr; padding: 1rem; }
+      .side { position: static; }
+      .nav { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }
+      section { padding: 1.5rem 1.25rem; }
+      .layer { grid-template-columns: 1fr; gap: .5rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside class="side">
+      <div class="avatar">
+        <!-- Put your photo next to this file as profile.jpg -->
+        <img src="profile.jpg" alt="Porträtt av John Andersson" onerror="var p = this.parentNode; this.remove(); p.textContent = 'JA';">
+      </div>
+      <h1>John Andersson</h1>
+      <p class="role" data-i18n="role">Junior systemutvecklare</p>
+
+      <div class="lang" role="group" aria-label="Språk">
+        <button type="button" data-lang="sv" aria-pressed="true">SV</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+
+      <nav class="nav" aria-label="Sektioner">
+        <a href="#about" data-i18n="nav_about">Om mig</a>
+        <a href="#skills" data-i18n="nav_skills">Kompetens</a>
+        <a href="#experience" data-i18n="nav_experience">Erfarenhet</a>
+        <a href="#education" data-i18n="nav_education">Utbildning</a>
+        <a href="#contact" data-i18n="nav_contact">Kontakt</a>
+      </nav>
+
+      <ul class="facts">
+        <li><span data-i18n="f_location">Bor:</span> <span style="color:var(--text)" data-i18n="f_location_v">Göteborg</span></li>
+        <li><span data-i18n="f_languages">Språk:</span> <span style="color:var(--text)" data-i18n="f_languages_v">Svenska, engelska</span></li>
+      </ul>
+    </aside>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <h2 id="hero-title" data-i18n="hero_title">Från speditör till fullstack-kod.</h2>
+        <p class="lede" data-i18n="hero_lede">Jag är en junior systemutvecklare med ett stort tekniskt intresse med kunskaper inom C#, .NET Core och Vue.js. Jag gillar när jag kan få saker att fungera, och att göra de enklare att använda.</p>
+        <div class="actions">
+          <a class="btn" href="#skills" data-i18n="cta_skills">Se min kompetens</a>
+          <a class="btn ghost" href="#contact" data-i18n="cta_contact">Kontakta mig</a>
+        </div>
+      </section>
+
+      <section id="about" aria-labelledby="about-h">
+        <h2 id="about-h" data-i18n="nav_about">Om mig</h2>
+        <p data-i18n="about_1">Jag är en junior systemutvecklare som bor i Göteborg. Innan jag gick över till IT arbetade jag som speditör, där jag hanterade vägtraffik med fokus på Spanien och Portugal. Arbetet innebar ett högt tempo med mycket snabb kommunikation med åkare och leverantörer och att ge offerter och prisförhandla med kunder i Sverige och utomlands.</p>
+        <p data-i18n="about_2">Genom jobbet lärde jag mig att vara strukturerad under deadlines och att förklara saker tydligt för kunder. Sedan dess har jag studerat programmering på högskolenivå och gått en certifierad utbildning inom C#, .NET Core, JavaScript och Vue.js.</p>
+        <p data-i18n="about_3">Jag är tryggast med backendutveckling, men har på senare tid kommit att gilla frontend mycket. Jag kan se mig själv arbeta med båda och vill gärna fortsätta lära mig nytt.</p>
+
+        <div class="traits">
+          <div class="trait">
+            <h3 data-i18n="t1_h">Noggrann och strukturerad</h3>
+            <p data-i18n="t1_p">Jag är noggrann i allt jag gör och skapar gärna en struktur jag kan arbeta utefter</p>
+          </div>
+          <div class="trait">
+            <h3 data-i18n="t2_h">Hjälpsam</h3>
+            <p data-i18n="t2_p">Jag tycker om att hjälpa andra och lösa problem</p>
+          </div>
+          <div class="trait">
+            <h3 data-i18n="t3_h">Samarbetsvillig</h3>
+            <p data-i18n="t3_p">Jag fungerar bra både i grupp och på egen hand.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="skills" aria-labelledby="skills-h">
+        <h2 id="skills-h" data-i18n="nav_skills">Kompetens</h2>
+        <div class="stack">
+          <div class="layer">
+            <h3 data-i18n="s_front">Frontend</h3>
+            <ul class="chips"><li>Vue.js</li><li>JavaScript</li><li>HTML</li><li>CSS</li></ul>
+          </div>
+          <div class="layer">
+            <h3 data-i18n="s_back">Backend</h3>
+            <ul class="chips"><li class="lead">C#</li><li class="lead">.NET Core</li><li >MVC</li><li>WebAPI</li><li>Node.js</li><li>Express</li><li>Java (<span data-i18n="basic">grundläggande</span>)</li></ul>
+          </div>
+          <div class="layer">
+            <h3 data-i18n="s_data">Data</h3>
+            <ul class="chips"><li>SQL</li><li>Entity Framework</li></ul>
+          </div>
+          <div class="layer">
+            <h3 data-i18n="s_tools">Verktyg</h3>
+            <ul class="chips"><li>Git</li><li>GitHub</li><li>Word</li><li>Excel</li><li>PowerPoint</li><li>Teams</li></ul>
+          </div>
+        </div>
+        <p class="note" data-i18n="skills_note">Markerade kompetenser är de jag har mest erfarenhet inom.</p>
+      </section>
+
+      <section id="experience" aria-labelledby="exp-h">
+        <h2 id="exp-h" data-i18n="nav_experience">Erfarenhet</h2>
+        <ol class="timeline">
+          <li>
+            <div class="when">2014 – 2016</div>
+            <h3 data-i18n="job_title">Speditör, B2B</h3>
+            <div class="org">Unitrans Shipping &amp; Transport AB</div>
+            <ul>
+              <li data-i18n="job_1">Tog fram offerter och förhandlade priser med nationella och internationella kunder.</li>
+              <li data-i18n="job_2">Arbetade dagligen i affärssystem med uppdragsregistrering, fakturering och logistikflöden.</li>
+              <li data-i18n="job_3">Utvecklade stark problemlösningsförmåga, struktur och god kommunikativ förmåga.</li>
+              <li data-i18n="job_4">Van vid deadlines, kundsupport och telefonsupport med svenska och utländska kunder.</li>
+            </ul>
+          </li>
+          <li>
+            <div class="when" data-i18n="yl_when">Vid sidan av studier</div>
+            <h3 data-i18n="yl_title">Ungdomsledare</h3>
+            <div class="org">Hovås-Billdals IF, Football Academy</div>
+            <ul>
+              <li data-i18n="yl_1">Ledde fotbollsläger, med träning, coachning och matchning.</li>
+              <li data-i18n="yl_2">Domaruppdrag.</li>
+            </ul>
+          </li>
+        </ol>
+      </section>
+
+      <section id="education" aria-labelledby="edu-h">
+        <h2 id="edu-h" data-i18n="nav_education">Utbildning</h2>
+        <ol class="timeline">
+          <li>
+            <div class="when" data-i18n="ks_when">Certifierad september 2025</div>
+            <h3 data-i18n="ks_title">Certifieringar inom systemutveckling</h3>
+            <div class="org">Keystone Education Group AB</div>
+            <ul>
+              <li>C# (<span data-i18n="advanced">fördjupning</span>)</li>
+              <li>.NET Core MVC &amp; WebAPI</li>
+              <li>Entity Framework</li>
+              <li>JavaScript, HTML &amp; CSS</li>
+              <li>Node.js, Express &amp; Express Handlebars</li>
+              <li>Vue.js</li>
+              <li data-i18n="ks_sql">SQL-databaser</li>
+            </ul>
+          </li>
+          <li>
+            <div class="when">2022 – 2023</div>
+            <h3>Chalmers University of Technology</h3>
+            <ul>
+              <li data-i18n="ch_1">Design och konstruktion av grafiska gränssnitt (7,5 hp)</li>
+              <li data-i18n="ch_2">Design och konstruktion av datorspel (7,5 hp)</li>
+            </ul>
+          </li>
+          <li>
+            <div class="when">2019 – 2020</div>
+            <h3 data-i18n="lnu_org">Linnéuniversitetet, Växjö</h3>
+            <ul><li data-i18n="lnu_1">Problemlösning och programmering samt modellering (15 hp)</li></ul>
+          </li>
+          <li>
+            <div class="when">2017 – 2018</div>
+            <h3>Jönköping University</h3>
+            <ul><li data-i18n="ju_1">Basic Financial Accounting (7,5 hp)</li></ul>
+          </li>
+        </ol>
+      </section>
+
+      <section id="contact" aria-labelledby="contact-h">
+        <h2 id="contact-h" data-i18n="nav_contact">Kontakt</h2>
+        <p data-i18n="contact_p">Jag är öppen för de flesta roller då jag saknar arbetslivserfarenhet, men vill helst arbeta inom IT då det är mitt intresse. Snabbast når du mig via e-post.</p>
+        <div class="actions">
+          <a class="btn" href="mailto:john.andersson.95@hotmail.com">john.andersson.95@hotmail.com</a>
+          <a class="btn ghost" href="tel:+46702363452">+46 70 236 34 52</a>
+          <a class="btn ghost" href="https://github.com/jaanii" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn ghost" href="cv-JohnAndersson.pdf" data-i18n="cv_btn">Ladda ner CV</a>
+        </div>
+      </section>
+
+      <footer>© <span id="year"></span> John Andersson</footer>
+    </main>
+  </div>
+
+  <script>
+    // ---------- English translations (Swedish text lives in the HTML) ----------
+    var EN = {
+      role: "Junior systems developer",
+      nav_about: "About me",
+      nav_skills: "Skills",
+      nav_experience: "Experience",
+      nav_education: "Education",
+      nav_contact: "Contact",
+      f_location: "Location:",
+      f_location_v: "Gothenburg, Sweden",
+      f_languages: "Languages:",
+      f_languages_v: "Swedish, English",
+      hero_title: "From freight forwarding to full-stack code.",
+      hero_lede: "I am a junior software developer with a strong interest in technology and skills in C#, .NET Core, and Vue.js. I enjoy making things work and making them easier to use.",
+      cta_skills: "See my skills",
+      cta_contact: "Get in touch",
+      about_1: "I am a junior software developer living in Gothenburg. Before transitioning into IT, I worked as a freight forwarder, handling road transport with a focus on Spain and Portugal. The role was fast-paced, requiring rapid communication with carriers and suppliers, as well as preparing quotes and negotiating prices with clients in Sweden and abroad.",
+      about_2: "Through my work, I learned to remain structured when facing deadlines and to explain things clearly to clients. Since then, I have studied programming at the university level and completed a certified training program covering C#, .NET Core, JavaScript, and Vue.js.",
+      about_3: "I'm most confident in backend development, and I've recently come to enjoy frontend work a lot. I could see myself working on either, and I'm keen to keep learning new skills.",
+      t1_h: "Careful and structured",
+      t1_p: "I am thorough in everything I do, and I like to create a structure that I can work from.",
+      t2_h: "Helpful",
+      t2_p: "I like helping others and solving their problems",
+      t3_h: "Teamworker",
+      t3_p: "I work well in a group as well as on my own.",
+      s_front: "Frontend",
+      s_back: "Backend",
+      s_data: "Data",
+      s_tools: "Tools",
+      basic: "basic",
+      skills_note: "Outlined skills are where I have the most experience.",
+      job_title: "Freight forwarder, B2B",
+      job_1: "Prepared quotes and negotiated prices with national and international customers.",
+      job_2: "Worked daily in the business system: registering orders, invoicing and following logistics flows.",
+      job_3: "Built strong problem solving, structure and communication skills.",
+      job_4: "Used to deadlines, customer support and phone support in Swedish and other languages.",
+      yl_when: "Alongside studies",
+      yl_title: "Youth leader",
+      yl_1: "Led football camps, including training, coaching and match organising.",
+      yl_2: "Refereed matches.",
+      ks_when: "Certified September 2025",
+      ks_title: "Certifications in software development",
+      advanced: "advanced",
+      ks_sql: "SQL databases",
+      ch_1: "Design and construction of graphical interfaces (7.5 credits)",
+      ch_2: "Design and construction of computer games (7.5 credits)",
+      lnu_org: "Linnaeus University, Växjö",
+      lnu_1: "Problem solving, programming and modelling (15 credits)",
+      ju_1: "Basic financial accounting (7.5 credits)",
+      contact_p: "I am open to most roles, as I lack professional work experience, but I would prefer to work in IT, as that is an area of ​​interest for me. The quickest way to reach me is via email.",
+      cv_btn: "Download CV"
+    };
+
+    var current = "sv";
+    function setLang(lang) {
+      current = lang;
+      document.documentElement.lang = lang;
+      document.querySelectorAll("[data-i18n]").forEach(function (el) {
+        if (!el.hasAttribute("data-sv")) el.setAttribute("data-sv", el.textContent);
+        el.textContent = lang === "en" && EN[el.dataset.i18n] ? EN[el.dataset.i18n] : el.getAttribute("data-sv");
+      });
+      document.querySelectorAll(".lang button").forEach(function (b) {
+        b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
+      });
+      try { localStorage.setItem("portfolioLang", lang); } catch (e) {}
+    }
+
+    document.querySelectorAll(".lang button").forEach(function (b) {
+      b.addEventListener("click", function () { setLang(b.dataset.lang); });
+    });
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    var saved = "sv";
+    try { saved = localStorage.getItem("portfolioLang") || "sv"; } catch (e) {}
+    setLang(saved === "en" ? "en" : "sv");
+  </script>
+</body>
+</html>
